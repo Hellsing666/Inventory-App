@@ -1,16 +1,21 @@
+/**
+ * Main application entry point for the Manga Nexus Backend.
+ * Sets up Express server, middleware, routes, and database initialization.
+ */
 import dns from "dns";
 dns.setDefaultResultOrder("ipv4first");
+
+import dotenv from "dotenv";
+dotenv.config();
 
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
-import dotenv from "dotenv";
-import productRoutes from "./routes/productRoutes.js";
+
+import mangaRoutes from "./routes/mangaRoutes.js";
 import { sql } from "./config/db.js";
 import { aj } from "./lib/arcjet.js";
-
-dotenv.config();
 
 const PORT = process.env.PORT || 3000;
 
@@ -57,16 +62,26 @@ app.use(async (req, res, next) => {
   }
 });
 
-app.use("/api/products", productRoutes);
+/**
+ * Initialize all API routes for manga resources under /api/mangas.
+ */
+app.use("/api/mangas", mangaRoutes);
 
+/**
+ * Asynchronously initializes the database schema, creating the 'mangas' table 
+ * if it does not already exist with the required full schema.
+ */
 async function initDB() {
   try {
     await sql`
-      CREATE TABLE IF NOT EXISTS products (
+      CREATE TABLE IF NOT EXISTS mangas (
         id SERIAL PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        image VARCHAR(255) NOT NULL,
+        title VARCHAR(255) NOT NULL,
+        author VARCHAR(255) NOT NULL,
+        volume INTEGER,
+        condition VARCHAR(50) NOT NULL,
         price DECIMAL(10, 2) NOT NULL,
+        image VARCHAR(255) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `;
