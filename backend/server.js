@@ -27,6 +27,8 @@ app.use(morgan("dev"));
 
 app.use(express.json());
 
+// For production, you may want to restrict CORS to your frontend URL:
+// app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(cors());
 
 app.use(async (req, res, next) => {
