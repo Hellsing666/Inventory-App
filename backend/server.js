@@ -1,6 +1,7 @@
 /**
  * Main application entry point for the Manga Nexus Backend.
  * Sets up Express server, middleware, routes, and database initialization.
+ * Deployment ready.
  */
 import dns from "dns";
 dns.setDefaultResultOrder("ipv4first");
