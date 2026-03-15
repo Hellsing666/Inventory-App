@@ -1,4 +1,4 @@
-# MANGA NEXUS - Premium Manga Resell Platform
+# MANGA NEXUS - Premium Manga Resell Inventory App
 
 A modern, full-stack web application designed for managing a digital manga collection and resale inventory. Built with the **PERN stack** (PostgreSQL, Express, React, Node.js) and styled with Tailwind CSS & DaisyUI for a premium, sleek user experience.
 
