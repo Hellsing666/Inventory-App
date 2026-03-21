@@ -40,25 +40,17 @@ const MangaCard = ({ manga }) => {
           <div className="flex items-center gap-3 bg-base-200/50 rounded-lg p-1">
             <button 
               className="btn btn-xs btn-circle btn-ghost text-base-content/70 hover:text-primary hover:bg-primary/10" 
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                updateMangaQuantity(manga.id, Math.max(0, Number(manga.quantity ?? 1) - 1));
-              }}
-              disabled={Number(manga.quantity ?? 1) <= 0}
+              onClick={() => updateMangaQuantity(manga.id, Math.max(0, (manga.quantity !== undefined ? manga.quantity : 1) - 1))}
+              disabled={manga.quantity === 0}
             >
               -
             </button>
             <span className="text-sm font-semibold min-w-[2ch] text-center">
-              {Number(manga.quantity ?? 1)}
+              {manga.quantity !== undefined ? manga.quantity : 1}
             </span>
             <button 
               className="btn btn-xs btn-circle btn-ghost text-base-content/70 hover:text-primary hover:bg-primary/10" 
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                updateMangaQuantity(manga.id, Number(manga.quantity ?? 1) + 1);
-              }}
+              onClick={() => updateMangaQuantity(manga.id, (manga.quantity !== undefined ? manga.quantity : 1) + 1)}
             >
               +
             </button>

@@ -116,4 +116,22 @@ export const useMangaStore = create((set, get) => ({
       set({ loading: false });
     }
   },
+
+  updateMangaQuantity: async (id, quantity) => {
+    // Optimistic update — update UI immediately
+    set((state) => ({
+      mangas: state.mangas.map((m) =>
+        m.id === id ? { ...m, quantity } : m
+      ),
+    }));
+
+    try {
+      await axios.patch(`${BASE_URL}/api/mangas/${id}/quantity`, { quantity });
+    } catch (error) {
+      console.log("Error in updateMangaQuantity function", error);
+      toast.error("Failed to update quantity");
+      // Revert by refetching from server
+      get().fetchMangas();
+    }
+  },
 }));
