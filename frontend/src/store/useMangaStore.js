@@ -21,10 +21,11 @@ export const useMangaStore = create((set, get) => ({
     condition: "Mint",
     price: "",
     image: "",
+    quantity: 1,
   },
 
   setFormData: (formData) => set({ formData }),
-  resetForm: () => set({ formData: { title: "", author: "", volume: "", condition: "Mint", price: "", image: "" } }),
+  resetForm: () => set({ formData: { title: "", author: "", volume: "", condition: "Mint", price: "", image: "", quantity: 1 } }),
 
   /**
    * Dispatches a POST request to add a new manga listing based on current form data.

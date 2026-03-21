@@ -19,15 +19,16 @@ export const getAllMangas = async (req, res) => {
  */
 export const createManga = async (req, res) => {
   try {
-    const { title, author, volume, condition, price, image } = req.body;
+    const { title, author, volume, condition, price, image, quantity } = req.body;
     if (!title || !author || !condition || !price || !image) {
       return res
         .status(400)
         .json({ success: false, message: "Required fields are missing" });
     }
 
+    const qty = quantity !== undefined ? quantity : 1;
     const newManga =
-      await sql`INSERT INTO mangas (title, author, volume, condition, price, image) VALUES (${title}, ${author}, ${volume}, ${condition}, ${price}, ${image}) RETURNING *`;
+      await sql`INSERT INTO mangas (title, author, volume, condition, price, image, quantity) VALUES (${title}, ${author}, ${volume}, ${condition}, ${price}, ${image}, ${qty}) RETURNING *`;
     res.status(201).json({ success: true, data: newManga[0] });
   } catch (error) {
     res
@@ -56,10 +57,11 @@ export const getManga = async (req, res) => {
  */
 export const updateManga = async (req, res) => {
   const { id } = req.params;
-  const { title, author, volume, condition, price, image } = req.body;
+  const { title, author, volume, condition, price, image, quantity } = req.body;
+  const qty = quantity !== undefined ? quantity : 1;
   try {
     const updatedManga =
-      await sql`UPDATE mangas SET title = ${title}, author = ${author}, volume = ${volume}, condition = ${condition}, price = ${price}, image = ${image} WHERE id = ${id} RETURNING *`;
+      await sql`UPDATE mangas SET title = ${title}, author = ${author}, volume = ${volume}, condition = ${condition}, price = ${price}, image = ${image}, quantity = ${qty} WHERE id = ${id} RETURNING *`;
     if (updatedManga.length === 0) {
       return res
         .status(404)
@@ -90,5 +92,29 @@ export const deleteManga = async (req, res) => {
     res
       .status(500)
       .json({ success: false, message: "Failed to delete manga" });
+  }
+};
+
+/**
+ * Updates only the quantity of a manga listing by its unique ID.
+ */
+export const updateQuantity = async (req, res) => {
+  const { id } = req.params;
+  const { quantity } = req.body;
+  
+  if (quantity === undefined) {
+    return res.status(400).json({ success: false, message: "Quantity is required" });
+  }
+
+  try {
+    const updatedManga = await sql`UPDATE mangas SET quantity = ${quantity} WHERE id = ${id} RETURNING *`;
+    
+    if (updatedManga.length === 0) {
+      return res.status(404).json({ success: false, message: "Manga not found" });
+    }
+    
+    res.status(200).json({ success: true, data: updatedManga[0] });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Failed to update quantity" });
   }
 };

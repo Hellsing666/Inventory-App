@@ -5,7 +5,8 @@ import {
   BookOpenIcon,
   UserIcon,
   HashIcon,
-  RefreshCcwIcon
+  RefreshCcwIcon,
+  LayersIcon
 } from "lucide-react";
 import { useMangaStore } from "../store/useMangaStore";
 
@@ -124,26 +125,51 @@ function AddMangaModal() {
                 </div>
               </div>
             </div>
-            {/* PRODUCT PRICE INPUT */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text text-base font-medium">Price</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50">
-                  <IndianRupeeIcon className="size-5" />
+            <div className="flex gap-4">
+              {/* PRODUCT PRICE INPUT */}
+              <div className="form-control flex-1">
+                <label className="label">
+                  <span className="label-text text-base font-medium">Price</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50">
+                    <IndianRupeeIcon className="size-5" />
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    className="input input-bordered w-full pl-10 py-3 focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-200"
+                    value={formData.price}
+                    onChange={(e) =>
+                      setFormData({ ...formData, price: e.target.value })
+                    }
+                  />
                 </div>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="0.00"
-                  className="input input-bordered w-full pl-10 py-3 focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-200"
-                  value={formData.price}
-                  onChange={(e) =>
-                    setFormData({ ...formData, price: e.target.value })
-                  }
-                />
+              </div>
+
+              {/* QUANTITY INPUT */}
+              <div className="form-control flex-1">
+                <label className="label">
+                  <span className="label-text text-base font-medium">Quantity</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50">
+                    <LayersIcon className="size-5" />
+                  </div>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="1"
+                    className="input input-bordered w-full pl-10 py-3 focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-200"
+                    value={formData.quantity}
+                    onChange={(e) =>
+                      setFormData({ ...formData, quantity: parseInt(e.target.value) || '' })
+                    }
+                  />
+                </div>
               </div>
             </div>
 
@@ -180,7 +206,7 @@ function AddMangaModal() {
               type="submit"
               className="btn btn-primary min-w-[120px]"
               disabled={
-                !formData.title || !formData.author || !formData.condition || !formData.price || !formData.image || loading
+                !formData.title || !formData.author || !formData.condition || !formData.price || !formData.image || !formData.quantity || loading
               }
             >
               {loading ? (

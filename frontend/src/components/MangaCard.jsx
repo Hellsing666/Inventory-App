@@ -3,7 +3,7 @@ import { EditIcon, Trash2Icon, BookOpenIcon, UserIcon } from "lucide-react";
 import { useMangaStore } from "../store/useMangaStore";
 
 const MangaCard = ({ manga }) => {
-  const { deleteManga } = useMangaStore();
+  const { deleteManga, updateMangaQuantity } = useMangaStore();
   return (
     <div className="card bg-base-100/80 backdrop-blur-md shadow-lg hover:shadow-[0_0_20px_rgba(0,0,0,0.15)] hover:shadow-primary/30 border border-base-content/10 hover:-translate-y-2 transition-all duration-300 group overflow-hidden">
       <figure className="relative pt-[56.25%] overflow-hidden">
@@ -31,10 +31,31 @@ const MangaCard = ({ manga }) => {
           </div>
         </div>
 
-        <p className="text-2xl font-mono text-primary flex items-center gap-1 mt-auto">
-          <span className="text-sm opacity-50 font-sans">₹</span>
-          {Number(manga.price).toFixed(2)}
-        </p>
+        <div className="flex items-center justify-between mt-auto">
+          <p className="text-2xl font-mono text-primary flex items-center gap-1">
+            <span className="text-sm opacity-50 font-sans">₹</span>
+            {Number(manga.price).toFixed(2)}
+          </p>
+          
+          <div className="flex items-center gap-3 bg-base-200/50 rounded-lg p-1">
+            <button 
+              className="btn btn-xs btn-circle btn-ghost text-base-content/70 hover:text-primary hover:bg-primary/10" 
+              onClick={() => updateMangaQuantity(manga.id, Math.max(0, (manga.quantity !== undefined ? manga.quantity : 1) - 1))}
+              disabled={manga.quantity === 0}
+            >
+              -
+            </button>
+            <span className="text-sm font-semibold min-w-[2ch] text-center">
+              {manga.quantity !== undefined ? manga.quantity : 1}
+            </span>
+            <button 
+              className="btn btn-xs btn-circle btn-ghost text-base-content/70 hover:text-primary hover:bg-primary/10" 
+              onClick={() => updateMangaQuantity(manga.id, (manga.quantity !== undefined ? manga.quantity : 1) + 1)}
+            >
+              +
+            </button>
+          </div>
+        </div>
         <div className="card-actions justify-end mt-4 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <Link
             to={`/manga/${manga.id}`}
